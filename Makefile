@@ -37,7 +37,7 @@ watch: version.js
 
 pretty:
 	npx prettier -w --print-width 120 *.js
-	tidy -i -q -w 80 -m *.html
+	tidy -i -q -w 80 --drop-empty-elements no --tidy-mark no -m *.html
 
 lint:
 	npx eslint --no-warn-ignored *.js
