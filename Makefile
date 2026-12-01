@@ -40,7 +40,7 @@ pretty:
 	tidy -i -q -w 80 -m *.html
 
 lint:
-	npx eslint *.js
+	npx eslint --no-warn-ignored *.js
 
 # Run all three library test suites, including the cross-implementation
 # golden tests in libs/golden/.

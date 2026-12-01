@@ -309,12 +309,6 @@ const togglePopup = (id) => {
   overlay.classList.toggle('active');
 };
 
-const closeAllPopups = () => {
-  for (const overlay of $$('.popup-overlay')) {
-    overlay.classList.remove('active');
-  }
-};
-
 const toggleQR = () => togglePopup('popup-qr');
 
 const toggleConfig = () => {
@@ -746,7 +740,6 @@ const updateCountdown = (t, instant, bellSchedule) => {
         $('#countdown').append($('<p>', `${timeCountdown(periodLeft)} to be spent in this class.`));
       }
     }
-  } else {
   }
 };
 
@@ -877,9 +870,8 @@ const handleLocalInstallSetup = () => {
 
   installButton.addEventListener('click', async () => {
     if (!installPrompt) return;
-    const result = await installPrompt.prompt();
+    await installPrompt.prompt();
     disableInAppInstallPrompt();
-    // console.log(`Install prompt was: ${result.outcome}`);
   });
 };
 
@@ -895,7 +887,7 @@ const setupOnlineDisplay = () => {
         let content = await res.text();
         onlineState.network = content === 'online' && res.ok;
       })
-      .catch((e) => (onlineState.network = false));
+      .catch(() => (onlineState.network = false));
     updateOnlineNotification();
   }, 60_000);
 
