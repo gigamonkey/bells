@@ -31,9 +31,12 @@ import { setupTimer, tickTimer, renderTimer, isTimerMode, updateTimerTeacherVisi
 // library (setDebugTime / clearDebugTime / getDebugOffset) so it's the single
 // source of truth; now() below applies it. Resetting reloadAt keeps the 24-hour
 // auto-reload from firing immediately when we pretend to be in the future.
-const setOffset = (year, month, date, hour = 12, min = 0, second = 0) => {
-  const target = new Date(year, month - 1, date, hour, min, second).getTime();
-  setDebugTime(Temporal.Instant.fromEpochMilliseconds(target));
+const setOffset = (year, month, day, hour = 12, minute = 0, second = 0) => {
+  // The arguments are wall-clock time at the school, not wherever the browser is.
+  const target = Temporal.PlainDateTime.from({ year, month, day, hour, minute, second })
+    .toZonedDateTime(getBellSchedule().timezone)
+    .toInstant();
+  setDebugTime(target);
   reloadAt = toInstant(now()).add({ hours: 24 });
 };
 
@@ -44,20 +47,14 @@ const clearOffset = () => {
 
 // setOffset(2026, 2, 5, 8, 15, 55);
 
-// Always use this to get the "current" time to ease testing.
+// Always use this to get the "current" time to ease testing. This is the real
+// instant (plus any time-travel offset); the browser's timezone never enters
+// into it. Anything that needs a wall-clock time or date converts the instant
+// using the calendar's timezone, so the app looks the same wherever it's viewed.
 const now = () => {
-  // This is a terrible kludge. Because everything else is written in terms of
-  // date we just use Temporal to adjust our notion of now to account for the
-  // difference between the current timezone (i.e. where the browser is) and the
-  // home timezone of BHS. Really this whole thing should be rewritten to use
-  // Temporal throughout.
-  const instant = Temporal.Now.instant().epochMilliseconds;
-  const localTime = Temporal.Now.plainDateTimeISO();
-  const otherTime = localTime.toZonedDateTime(getBellSchedule().timezone);
-  const delta = Math.abs(Temporal.Instant.from(otherTime).epochMilliseconds - instant);
   const debugOffset = getDebugOffset();
   const offset = debugOffset ? debugOffset.total({ unit: 'milliseconds' }) : 0;
-  return new Date(instant - delta + offset);
+  return new Date(Temporal.Now.instant().epochMilliseconds + offset);
 };
 
 /**
@@ -359,11 +356,12 @@ const updateTimeTravelStatus = () => {
     status.innerText = '';
     return;
   }
-  const t = now();
+  const tz = getBellSchedule().timezone;
+  const t = toInstant(now()).toZonedDateTimeISO(tz);
   const xx = (n) => String(n).padStart(2, '0');
   status.innerText =
     `Time travel active — pretending it is ` +
-    `${t.getFullYear()}-${xx(t.getMonth() + 1)}-${xx(t.getDate())} ${xx(t.getHours())}:${xx(t.getMinutes())}. ` +
+    `${t.year}-${xx(t.month)}-${xx(t.day)} ${xx(t.hour)}:${xx(t.minute)} (${tz}). ` +
     `(Cleared by any reload.)`;
 };
 

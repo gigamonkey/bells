@@ -50,5 +50,5 @@ ES modules bundled by esbuild. The entry point is `bells.js`; `out.js` is the co
 
 ## Key Design Notes
 
-- Timezone: always converts to `America/Los_Angeles` regardless of browser locale
+- Timezone: everything renders in the selected calendar's `timezone` (from the calendar JSON, via `bellSchedule.timezone`), never the browser's. `now()` in `bells.js` is the true instant; convert with the calendar timezone for any wall-clock time or date. Time-travel input is interpreted as school wall-clock time.
 - The `school-days.js` file in the repo root is a standalone untracked script (not part of the app bundle)

@@ -425,9 +425,12 @@ function describeAlarm(alarm, period, { short = false } = {}) {
       const dm = Math.floor(offSec / 60);
       const ds = offSec % 60;
       const duration = `${dm}:${String(ds).padStart(2, '0')}`;
-      const startD = new Date(alarm.fromNowFireMs - offSec * 1000);
-      const sh = String(startD.getHours()).padStart(2, '0');
-      const sm = String(startD.getMinutes()).padStart(2, '0');
+      // Rendered in the calendar's timezone, like every other time in the app.
+      const startD = Temporal.Instant.fromEpochMilliseconds(alarm.fromNowFireMs - offSec * 1000).toZonedDateTimeISO(
+        getBellScheduleFn ? getBellScheduleFn().timezone : Temporal.Now.timeZoneId(),
+      );
+      const sh = String(startD.hour).padStart(2, '0');
+      const sm = String(startD.minute).padStart(2, '0');
       spec = `${duration} timer started at ${sh}:${sm}`;
     } else {
       spec = 'timer';
