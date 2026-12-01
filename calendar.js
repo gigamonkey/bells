@@ -35,9 +35,7 @@ const registry = buildRegistry();
 
 /** @returns {{id: string, name: string}[]} sorted alphabetically by name */
 const getCalendars = () =>
-  [...registry.values()]
-    .map(({ id, name }) => ({ id, name }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+  [...registry.values()].map(({ id, name }) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name));
 
 const getSelectedCalendarId = () => {
   const stored = localStorage.getItem('selectedCalendar');
