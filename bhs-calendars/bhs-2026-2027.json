@@ -630,7 +630,39 @@
         "teachers": true
       }
     ],
-    "2026-12-16": "EXAMS 1",
+    "2026-12-16": [
+      {
+        "name": "Period 1 Final",
+        "start": "8:30",
+        "end": "10:30"
+      },
+      {
+        "name": "Period 2 Final",
+        "start": "10:40",
+        "end": "12:55"
+      },
+      {
+        "name": "Lunch",
+        "start": "12:55",
+        "end": "13:35",
+        "tags": [
+          "optional",
+          "nonschool"
+        ]
+      },
+      {
+        "name": "Finals Prep / Make Up",
+        "start": "13:35",
+        "end": "14:40",
+        "teachers": true
+      },
+      {
+        "name": "Teacher Common Prep",
+        "start": "14:40",
+        "end": "15:33",
+        "teachers": true
+      }
+    ],
     "2026-12-17": "EXAMS 2",
     "2026-12-18": "EXAMS 3",
     "2027-06-01": "EXAMS 1",
